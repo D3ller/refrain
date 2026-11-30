@@ -12,8 +12,11 @@ struct Queue {
 };
 
 void queue_init(struct Queue *queue);
+void queue_clear(struct Queue *queue);
+void queue_next(struct Queue *queue);
 bool queue_push_next(struct Queue *queue, uint16_t index);
 bool queue_push(struct Queue *queue, uint16_t index);
 bool queue_remove(struct Queue *queue, uint16_t index);
+
 
 #endif
