@@ -1,0 +1,8 @@
+#ifndef REFRAIN_CONFIG
+#define REFRAIN_CONFIG
+
+#define MAX_PLAYLIST_TRACKS 512
+#define MAX_QUEUE_TRACKS 1024
+#define MAX_PATH_LEN 256
+
+#endif
