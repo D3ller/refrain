@@ -1,8 +1,9 @@
 #ifndef REFRAIN_PLAYLIST
 #define REFRAIN_PLAYLIST
 
-#include "config.h"
 #include <stdint.h>
+
+#include "config.h"
 
 struct Playlist {
   char name[64];
