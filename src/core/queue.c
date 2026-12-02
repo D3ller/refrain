@@ -10,49 +10,49 @@ void queue_init(struct Queue *queue) {
   queue->current_index = 0;
 }
 
-void queue_clear(struct Queue *queue) {
-    return queue_init(queue);
-}
+void queue_clear(struct Queue *queue) { return queue_init(queue); }
 
 bool queue_current(struct Queue *queue, uint16_t *out_track_id) {
-    
+    if(!queue || !out_track_id) return false;
+    *out_track_id = queue->tracks[queue->current_index];
+    return true;
 }
 
 bool queue_next(struct Queue *queue, enum RepeatMode repeatMode) {
   if (!queue || queue->count == 0)
     return false;
 
-  if(repeatMode == REPEAT_ONE) {
-      return true;
+  if (repeatMode == REPEAT_ONE) {
+    return true;
   }
 
   if (queue->current_index + 1 < queue->count) {
-      queue->current_index++;
-      return true;
-  } else if(repeatMode == REPEAT_ALL) {
-      queue->current_index = 0;
-      return true;
-    } else {
+    queue->current_index++;
+    return true;
+  } else if (repeatMode == REPEAT_ALL) {
+    queue->current_index = 0;
+    return true;
+  } else {
     return false;
   }
 }
 
-bool queue_previous(struct Queue *queue, enum RepeatMode repeat_mode) {
+bool queue_prev(struct Queue *queue, enum RepeatMode repeat_mode) {
   if (!queue || queue->count == 0)
     return false;
 
-  if(repeat_mode == REPEAT_ONE) {
-      return true;
+  if (repeat_mode == REPEAT_ONE) {
+    return true;
   }
 
-  if(queue->current_index > 0) {
-      queue->current_index--;
-      return true;
-  } else if(repeat_mode == REPEAT_ALL) {
-      queue->current_index = queue->count - 1;
-      return true;
+  if (queue->current_index > 0) {
+    queue->current_index--;
+    return true;
+  } else if (repeat_mode == REPEAT_ALL) {
+    queue->current_index = queue->count - 1;
+    return true;
   } else {
-      return false;
+    return false;
   }
 }
 
