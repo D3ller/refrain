@@ -2,3 +2,4 @@
 *.out
 refrain
 .DS_STORE
+build/*
