@@ -1,1 +1,8 @@
--Iinclude
+-Iincludes
+-I.
+-Ilvgl/lvgl
+-I/opt/homebrew/include/SDL2
+-DLV_CONF_INCLUDE_SIMPLE
+-D_THREAD_SAFE
+-Wall
+-Wextra

@@ -1817,7 +1817,7 @@
 
 #if LV_USE_SDL
 /** SDL include path */
-#define LV_SDL_INCLUDE_PATH "SDL2/SDL.h"
+#define LV_SDL_INCLUDE_PATH <SDL.h>
 
 /** Select how the SDL driver presents rendered frames.
  *  Possible values:

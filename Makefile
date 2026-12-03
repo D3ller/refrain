@@ -1,6 +1,6 @@
 NAME=refrain
 BUILD=build
-SRC=main.c src/core/queue.c src/core/track.c src/core/player.c src/core/library.c
+SRC=main.c src/platform/mac/screen.c src/core/queue.c src/core/track.c src/core/player.c src/core/library.c src/screen/home.c
 OBJ = $(SRC:%.c=$(BUILD)/%.o)
 
 LVGL=lvgl/lvgl
